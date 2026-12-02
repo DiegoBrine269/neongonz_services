@@ -13,7 +13,7 @@ class ServicesController extends Controller
      */
     public function index()
     {
-        $query = Service::with(['prices.vehicleType', 'prices.centre'])->orderBy('name', 'asc');
+        $query = Service::with(['prices.vehicleType', 'prices.centre'])->orderBy('name', 'asc')->where('is_visible', true);
         $services = $query->get();
 
 
