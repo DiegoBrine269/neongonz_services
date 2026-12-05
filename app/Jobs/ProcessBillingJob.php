@@ -35,13 +35,13 @@ class ProcessBillingJob implements ShouldQueue
 
         if($this->resend) {
             $billings = $this->invoices->pluck('billing')->flatten()->filter()->values()->all();
-            $service->sendBillingEmail($this->invoices, $billings);
+            $service->sendBillingEmail($this->invoices, $billings, emailToReply: $this->fields['email'] ?? null, cc: $this->fields['cc'] ?? null);
             return;
         }
 
         $billings = $service->saveBilling($this->fields, $this->invoices);    
         $this->invoices->load('billing');
-        $service->sendBillingEmail($this->invoices, $billings, emailToReply: $this->fields['email'] ?? null);
+        $service->sendBillingEmail($this->invoices, $billings, emailToReply: $this->fields['email'] ?? null, cc: $this->fields['cc'] ?? null);
     }
 
     public function failed(\Throwable $exception): void

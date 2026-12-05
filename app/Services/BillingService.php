@@ -173,7 +173,7 @@ class BillingService
         })->values()->toArray();
     }
 
-    public function sendBillingEmail(Collection $invoices, array $billings, $emailToReply = null): void
+    public function sendBillingEmail(Collection $invoices, array $billings, $emailToReply = null, $cc = null): void
     {
         $responsiblePerson = Responsible::findOrFail($invoices->first()->responsible_id);
 
@@ -213,7 +213,7 @@ class BillingService
         $subject = 'FACTURA(S)';
 
 
-        $messageId = EmailHelper::notify($responsiblePerson->email, $html, $attachments, $subject, $emailToReply);
+        $messageId = EmailHelper::notify($responsiblePerson->email, $html, $attachments, $subject, $emailToReply, $cc);
 
         if ($messageId) {
             Email::create([
