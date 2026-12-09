@@ -176,6 +176,19 @@
     
         <br>
     
+        @if ($created_at_dates && count($created_at_dates) > 0)
+            @php
+                $formatted_dates = '';
+                if(count($created_at_dates) === 1){
+                    $formatted_dates = Carbon\Carbon::parse($created_at_dates[0])->locale('es')->translatedFormat('j \\d\\e F \\d\\e Y');
+                } else {
+                    $minDate = Carbon\Carbon::parse(min($created_at_dates))->locale('es')->translatedFormat('j \\d\\e F \\d\\e Y');
+                    $maxDate = Carbon\Carbon::parse(max($created_at_dates))->locale('es')->translatedFormat('j \\d\\e F \\d\\e Y');
+                    $formatted_dates = 'del ' . $minDate . ' al ' . $maxDate;
+                }
+            @endphp
+            <p>Fecha(s) en que se realizaron los servicios: {{ $formatted_dates }}</p>
+        @endif
         @if ($invoice->comments)
             <p><span class="bold">Comentarios o instrucciones especiales:</span> {{$invoice->comments}} </p>
         @endif

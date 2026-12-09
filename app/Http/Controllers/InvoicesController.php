@@ -241,7 +241,24 @@ class InvoicesController extends Controller
     {
         $fields = $request->validated();
 
-        $projectVehicleIds = collect($fields['vehicles'])->pluck('id')->toArray();
+        $projectVehicles = collect($fields['vehicles']);
+        $projectVehicleIds = $projectVehicles->pluck('project_vehicle_id')->toArray();
+        // dump($projectVehicles);
+
+
+
+        $createdAtDates = $projectVehicles
+            ->pluck('created_at')
+            ->filter()
+            ->map(fn ($date) => Carbon::parse($date)->toDateString())
+            ->unique()
+            ->values()
+            ->toArray();
+
+        $fields = array_merge($fields, [
+            'created_at_dates' => $createdAtDates,
+        ]);
+
 
         $alreadyAssigned = ProjectVehicle::whereIn('id', $projectVehicleIds)
             ->whereNotNull('invoice_id')

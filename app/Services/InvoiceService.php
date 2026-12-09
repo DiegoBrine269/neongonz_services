@@ -167,6 +167,7 @@ class InvoiceService
         $pdf = Pdf::loadView('invoice', [
             'invoice' => $invoice,
             'date' => Carbon::parse($date)->locale('es')->translatedFormat('j \\d\\e F \\d\\e Y'),
+            'created_at_dates' => $fields['created_at_dates'] ?? [],
             'projects' => $groupedByProject,
             'responsible' => $centre->responsible,
             'businessProfile' => BusinessProfile::current(),

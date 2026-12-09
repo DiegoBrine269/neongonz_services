@@ -27,7 +27,7 @@ class VehiclesController extends Controller
                 'project.service.vehicleTypes:id',
 
             ])
-            ->select('id', 'vehicle_id', 'project_id', 'quantity')
+            ->select('id', 'vehicle_id', 'project_id', 'quantity', 'created_at')
             ->when(
                 $request->editing_invoice,
                 fn($q) => $q->where(function ($sub) use ($request) {
@@ -56,6 +56,7 @@ class VehiclesController extends Controller
                     'type' => $projectVehicle->vehicle->type->type,
                     'quantity' => $projectVehicle->quantity,
                     'project_id' => $projectVehicle->project->id,
+                    'created_at' => $projectVehicle->created_at,
                     'project' => [
                         'id' => $projectVehicle->project->id,
                         'service' => $projectVehicle->project->service->name,
