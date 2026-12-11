@@ -176,7 +176,7 @@
     
         <br>
     
-        @if ($created_at_dates && count($created_at_dates) > 0)
+        @if (isset($created_at_dates) && count($created_at_dates) > 0)
             @php
                 $formatted_dates = '';
                 if(count($created_at_dates) === 1){
