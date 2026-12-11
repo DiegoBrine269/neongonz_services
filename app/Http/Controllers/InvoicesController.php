@@ -250,7 +250,9 @@ class InvoicesController extends Controller
         $createdAtDates = $projectVehicles
             ->pluck('created_at')
             ->filter()
-            ->map(fn ($date) => Carbon::parse($date)->toDateString())
+            ->map(fn ($date) => Carbon::parse($date)
+                ->setTimezone('America/Mexico_City')
+                ->toDateString())
             ->unique()
             ->values()
             ->toArray();
